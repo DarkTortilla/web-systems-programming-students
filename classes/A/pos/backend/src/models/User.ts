@@ -41,7 +41,7 @@ const User = sequelize.define<IUser>(
       allowNull: false,
     },
     role: {
-      type: DataTypes.ENUM("admin", "customer"),
+      type: DataTypes.ENUM("admin","manager","customer"),
       defaultValue: "customer",
     },
     age: {

@@ -2,6 +2,8 @@ import { Router } from "express";
 import { ProductController } from "../controllers/products.controller.ts";
 import { paginationValidator } from "../validators/pagination.ts";
 import { validate } from "../middlewares/validateData.ts";
+import { isAuthMiddleware } from "../middlewares/auth.ts";
+import { isAdmin } from "../middlewares/isAdmin.ts";
 
 
 export class ProductRoutes {
@@ -9,7 +11,7 @@ export class ProductRoutes {
         const router = Router();
         const productController = new ProductController();
 
-        router.get('/', paginationValidator, validate, productController.getProducts);
+        router.get('/',isAuthMiddleware, isAdmin,paginationValidator, validate, productController.getProducts);
         router.get('/:id', productController.getProductById);
         router.post('/', productController.createProduct);
         router.put('/:id', productController.updateProductById);

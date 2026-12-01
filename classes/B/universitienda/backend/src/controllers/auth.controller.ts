@@ -47,7 +47,10 @@ export class AuthController{
             if (!match) {
                 return res.status(401).json({message:'invalid credentials'});
             }
-            const token = jwt.sign({user:user.id}, jwtSecret, {expiresIn:'30m'});
+            if (!user.isActive) {
+                return res.status(403).json({message:'nopi '});
+            }
+            const token = jwt.sign({userId:user.id, name: user.name}, jwtSecret, {expiresIn:'30m'});
             const refreshToken = jwt.sign({user: user.id, agent:req.headers["user-agent"]}, refreshSecret, {expiresIn:'14d'});
 
             user.refreshToken =refreshToken;

@@ -37,6 +37,8 @@ export class ProductController {
   public async createProduct(req: Request, res: Response) {
     try {
       const product = await Product.create(req.body);
+      product.updatedBy = req.user?.id!;
+
       res.status(201).json({ message: "product created", product });
     } catch (error) {
       res.status(500).json({ message: "internal server error" });
@@ -47,10 +49,11 @@ export class ProductController {
     try {
       const id = Number(req.params.id);
       const product = await Product.findByPk(id);
+      
       if (!product) {
         return res.status(404).json({ message: "product not found" });
       }
-
+      product.updatedBy = req.user?.id!;
       product.set(req.body);
       await product.save();
       res.status(200).json({ message: "product updated", product });

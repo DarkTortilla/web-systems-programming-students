@@ -47,7 +47,7 @@ export class AuthController {
         const token = jwt.sign(
           {userId:user.id, name:user.name, lastName:user.lastName},
           "luMJOVpHYQsbzxLGfcIoCTkqdvaeSNhBDgEKmWyjrUAZwXFinRPt",
-          {expiresIn:'48h'}
+          {expiresIn:'1h'}
         );
         const refreshToken = jwt.sign(
           {userId:user.id, agent: req.headers["user-agent"]},
@@ -57,7 +57,7 @@ export class AuthController {
 
         user.refreshToken = refreshToken;
 
-        res.status(200).json({token })
+        res.status(200).json({token, refreshToken })
         
 
     } catch (error) {

@@ -12,6 +12,7 @@ interface IProduct extends Model {
     stock: number,
     imageUrl: string,
     //TODO: add categoryId and brandId
+    updatedBy: number;
     isActive: boolean,
     createdAt: Date,
     updatedAt: Date
@@ -40,6 +41,11 @@ const Product = sequelize.define<IProduct>(
         stock: {
             type: DataTypes.INTEGER,
             allowNull: false,   
+        },
+        updatedBy: {
+            type: DataTypes.INTEGER,
+            allowNull: false,
+           
         },
         imageUrl: {
             type: DataTypes.STRING,
